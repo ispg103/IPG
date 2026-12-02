@@ -235,6 +235,16 @@ footer{border-top:1px solid var(--line);padding-block:24px}
 .star{flex:none;width:28px;height:28px;color:var(--accent);animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.star{animation:none}}
+/* Marquees */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:clamp(14px,2vw,22px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee__track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.marquee ul{display:flex;flex:none;align-items:center}
+.marquee li{display:flex;align-items:center;white-space:nowrap;font:600 clamp(1.5rem,3.6vw,2.75rem)/1.1 var(--display);letter-spacing:-.035em}
+.marquee li svg{flex:none;width:.6em;height:.6em;margin-inline:clamp(18px,2.6vw,36px);color:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (hover:hover) and (pointer:fine){.marquee:hover .marquee__track{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee__track{width:auto;animation:none!important}.marquee ul{flex-wrap:wrap}.marquee ul+ul{display:none}}
+
 </style>
 </head>
 <body>
@@ -274,6 +284,8 @@ footer{border-top:1px solid var(--line);padding-block:24px}
           </div>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track"><ul><li>UI/UX Design<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>User Research<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Usability Testing<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Prototyping<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Design Systems<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Visual Identity Design<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Social Media Content<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Video Editing<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li></ul><ul><li>UI/UX Design<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>User Research<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Usability Testing<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Prototyping<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Design Systems<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Visual Identity Design<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Social Media Content<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li><li>Video Editing<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></li></ul></div></div>
 
   <section class="sec" id="about" aria-labelledby="h-about">
     <div class="wrap grid12">
